@@ -14,6 +14,16 @@ export function handle(req: IncomingMessage, res: ServerResponse): void {
     return json(res, 200, { status: "ok" });
   }
 
+  if (url.pathname === "/api/level") {
+    const days = Number(url.searchParams.get("days"));
+    try {
+      return json(res, 200, { days, level: classifyStreak(days) });
+    } catch (err) {
+      // Loud failure: classifyStreak throws on bad input; surface it.
+      return json(res, 400, { error: (err as Error).message });
+    }
+  }
+
   if (url.pathname === "/api/streak") {
     const completed = (url.searchParams.get("completed") ?? "")
       .split(",")
