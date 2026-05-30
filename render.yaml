@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: agent-ops-sandbox
+    runtime: node
+    plan: free
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
+    startCommand: pnpm start
+    healthCheckPath: /api/healthz
+    previews:
+      generation: automatic
+    envVars:
+      - key: NODE_ENV
+        value: production
